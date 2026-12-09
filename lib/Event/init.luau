@@ -7,7 +7,7 @@ local ClientEvent = require(script.Client)
 
 export type Event<T...> = {
 	Id: string,
-	Validate: (...unknown) -> T...,
+	Validate: (...any) -> T...,
 
 	Unreliable: boolean,
 
@@ -43,7 +43,7 @@ type EventOptions = {
 	Unreliable: boolean?,
 }
 
-local function Event<T...>(Config: string | EventOptions, Validate: (...unknown) -> T...): Event<T...>
+local function Event<T...>(Config: string | EventOptions, Validate: (...any) -> T...): Event<T...>
 	local Name, Unreliable
 
 	if type(Config) == "string" then

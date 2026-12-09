@@ -8,7 +8,7 @@ local Identifier = require(script.Parent.Identifier)
 
 export type Function<A..., R...> = {
 	Id: string,
-	Validate: (...unknown) -> A...,
+	Validate: (...any) -> A...,
 
 	SetCallback: (self: Function<A..., R...>, Callback: (Player, A...) -> R...) -> (),
 	Call: (
@@ -47,8 +47,8 @@ end
 
 local function Function<A..., R...>(
 	Name: string,
-	ValidateArg: (...unknown) -> A...,
-	ValidateRet: (...unknown) -> R...
+	ValidateArg: (...any) -> A...,
+	ValidateRet: (...any) -> R...
 ): Function<A..., R...>
 	assert(not Identifier.Exists(Name), "Cannot use same name twice")
 

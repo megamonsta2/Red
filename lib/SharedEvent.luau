@@ -34,7 +34,7 @@ export type SharedCallEvent<T...> = SharedBaseEvent<T...> & {
 export type SharedSignalEvent<T...> = SharedBaseEvent<T...> & {
 	CallMode: "Signal",
 
-	Signal: Signal.Signal<...any>,
+	Signal: typeof(Signal()),
 
 	OnServer: (self: SharedSignalEvent<T...>, Listener: (Player: Player, T...) -> ()) -> () -> (),
 	OnClient: (self: SharedSignalEvent<T...>, Listener: (T...) -> ()) -> () -> (),
@@ -159,7 +159,7 @@ type SharedEventOptions = {
 	Unreliable: boolean?,
 }
 
-type ValidateFunction<T...> = (...unknown) -> T...
+type ValidateFunction<T...> = (...any) -> T...
 
 local function SharedBaseEvent<T...>(Name: string, Unreliable: boolean): SharedBaseEvent<T...>
 	local self = {

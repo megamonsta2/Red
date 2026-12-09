@@ -6,7 +6,7 @@ local Net = require(script.Parent.Parent.Net)
 
 export type Server<T...> = {
 	Id: string,
-	Validate: (...unknown) -> T...,
+	Validate: (...any) -> T...,
 
 	Unreliable: boolean,
 
@@ -89,7 +89,7 @@ local function On<T...>(self: Server<T...>, Callback: (Player, T...) -> ())
 	end)
 end
 
-local function Server<T...>(Id: string, Validate: (...unknown) -> T..., Unreliable: boolean): Server<T...>
+local function Server<T...>(Id: string, Validate: (...any) -> T..., Unreliable: boolean): Server<T...>
 	return {
 		Id = Id,
 		Validate = Validate,
